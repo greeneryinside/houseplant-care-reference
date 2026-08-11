@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Houseplant Care Lookup — Compare 25 Common Indoor Plants</title>
+  <meta name="description" content="A filterable, sortable houseplant care reference for comparing light, watering, humidity, care level, growth habit, size, and propagation." />
+  <style>
+    :root {
+      --bg: #f5f7f2;
+      --surface: #ffffff;
+      --ink: #173126;
+      --muted: #607268;
+      --line: #dbe5dd;
+      --brand: #1d6a46;
+      --brand-2: #e2f2e8;
+      --accent: #b7dfc3;
+      --warn: #fff4d8;
+      --shadow: 0 12px 32px rgba(27, 73, 49, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { color: var(--brand); }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 56px 0 28px; }
+    .eyebrow { color: var(--brand); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+    h1 { margin: 8px 0 12px; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.02; max-width: 900px; }
+    .lede { max-width: 850px; color: var(--muted); font-size: 1.08rem; }
+    .notice { margin-top: 18px; padding: 13px 16px; border-left: 4px solid var(--brand); background: var(--brand-2); border-radius: 8px; color: #294d3a; }
+    .quick-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 26px 0; }
+    .quick-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+    .quick-card h3 { margin: 0 0 8px; font-size: .95rem; }
+    .quick-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 18px; margin: 18px 0 28px; }
+    .controls { display: grid; grid-template-columns: 2fr repeat(3, 1fr) auto; gap: 10px; align-items: end; }
+    label { display: grid; gap: 6px; font-size: .82rem; font-weight: 700; color: #385647; }
+    input, select, button {
+      width: 100%; border: 1px solid #cbd8cf; background: #fff; color: var(--ink); border-radius: 10px; padding: 10px 12px; font: inherit;
+    }
+    button { width: auto; cursor: pointer; font-weight: 800; color: white; background: var(--brand); border-color: var(--brand); }
+    button:hover { filter: brightness(.95); }
+    .results { margin: 12px 0 0; color: var(--muted); font-size: .9rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 1100px; background: white; }
+    th, td { text-align: left; padding: 12px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #eef5f0; color: #274d39; font-size: .78rem; text-transform: uppercase; letter-spacing: .035em; position: sticky; top: 0; cursor: pointer; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #fbfdfb; }
+    .plant { font-weight: 800; }
+    .botanical { display: block; color: var(--muted); font-size: .82rem; font-style: italic; margin-top: 2px; }
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--brand-2); color: #24573c; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+    .pill.warn { background: var(--warn); color: #765b17; }
+    .section-title { margin: 34px 0 10px; font-size: 1.5rem; }
+    .trouble-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-bottom: 28px; }
+    .trouble { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .trouble h3 { margin: 0 0 7px; font-size: 1rem; }
+    .trouble p { margin: 4px 0; color: var(--muted); }
+    .source { font-size: .9rem; color: var(--muted); padding: 18px 0 44px; }
+    footer { border-top: 1px solid var(--line); margin-top: 32px; }
+    @media (max-width: 900px) {
+      .quick-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .controls { grid-template-columns: 1fr 1fr; }
+      .controls label:first-child { grid-column: 1 / -1; }
+      button { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .quick-grid, .trouble-grid, .controls { grid-template-columns: 1fr; }
+      .wrap { width: min(100% - 20px, 1180px); }
+      header { padding-top: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Houseplant Reference Tool</div>
+      <h1>Compare 25 common indoor plants by care needs</h1>
+      <p class="lede">Search, filter, and sort by light tolerance, watering trigger, humidity, care level, growth habit, indoor size, and propagation method. Use this as a quick selection tool rather than a fixed watering calendar.</p>
+      <div class="notice"><strong>How to use:</strong> match the plant to your room first, then water by soil condition. Pot size, season, temperature, airflow, and soil mix can change how quickly a plant dries.</div>
+
+      <div class="quick-grid" aria-label="Quick picks">
+        <div class="quick-card"><h3>Low-light tolerant</h3><p>ZZ Plant, Snake Plant, Cast Iron Plant, Chinese Evergreen</p></div>
+        <div class="quick-card"><h3>Beginner friendly</h3><p>Spider Plant, Pothos, Snake Plant, ZZ Plant</p></div>
+        <div class="quick-card"><h3>Humidity lovers</h3><p>Boston Fern, Calathea, Prayer Plant, Elephant Ear</p></div>
+        <div class="quick-card"><h3>Trailing / climbing</h3><p>Pothos, English Ivy, Hoya, Heartleaf Philodendron</p></div>
+        <div class="quick-card"><h3>Drought tolerant</h3><p>Snake Plant, ZZ Plant, Jade Plant, Aloe Vera, Ponytail Palm</p></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" aria-labelledby="filters-title">
+      <h2 id="filters-title" style="margin-top:0">Plant finder</h2>
+      <div class="controls">
+        <label>Search
+          <input id="search" type="search" placeholder="e.g. trailing, fern, bright, easy" />
+        </label>
+        <label>Light tolerance
+          <select id="lightFilter">
+            <option value="">All light levels</option>
+            <option value="low">Tolerates low light</option>
+            <option value="medium">Medium indirect</option>
+            <option value="bright">Bright indirect / brighter</option>
+          </select>
+        </label>
+        <label>Care level
+          <select id="careFilter">
+            <option value="">All care levels</option>
+            <option value="very easy">Very easy</option>
+            <option value="easy">Easy</option>
+            <option value="moderate">Moderate</option>
+            <option value="higher care">Higher care</option>
+          </select>
+        </label>
+        <label>Growth habit
+          <select id="habitFilter">
+            <option value="">All habits</option>
+            <option value="upright">Upright</option>
+            <option value="trailing">Trailing / climbing</option>
+            <option value="clumping">Clumping</option>
+            <option value="palm">Palm / fern</option>
+            <option value="succulent">Succulent</option>
+          </select>
+        </label>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <p class="results" id="resultCount" aria-live="polite"></p>
+    </section>
+
+    <div class="table-wrap">
+      <table id="plantTable">
+        <thead>
+          <tr>
+            <th data-sort="0">Plant ↕</th>
+            <th data-sort="1">Best light ↕</th>
+            <th data-sort="2">Water when… ↕</th>
+            <th data-sort="3">Humidity ↕</th>
+            <th data-sort="4">Care ↕</th>
+            <th data-sort="5">Habit ↕</th>
+            <th data-sort="6">Approx. indoor size ↕</th>
+            <th data-sort="7">Propagation ↕</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-light="medium bright low" data-care="easy" data-habit="clumping trailing"><td><span class="plant">Spider Plant</span><span class="botanical">Chlorophytum comosum</span></td><td>Bright to medium indirect; tolerates lower light</td><td>Top 1–2 in (2.5–5 cm) is dry</td><td>Average</td><td><span class="pill">Easy</span></td><td>Clumping; arching leaves; plantlets</td><td>1–2 ft tall/wide</td><td>Plantlets or division</td></tr>
+          <tr data-light="bright medium" data-care="higher care" data-habit="upright clumping"><td><span class="plant">Elephant Ear</span><span class="botanical">Alocasia / Colocasia spp.</span></td><td>Bright indirect</td><td>Top ~1 in (2.5 cm) begins to dry; avoid prolonged drought</td><td>High</td><td><span class="pill warn">Higher care</span></td><td>Upright, large foliage</td><td>3–6 ft, species dependent</td><td>Division, offsets/corms</td></tr>
+          <tr data-light="bright medium" data-care="easy" data-habit="trailing"><td><span class="plant">Purple Heart</span><span class="botanical">Tradescantia pallida</span></td><td>Bright light; some gentle direct sun supports color</td><td>Top 1–2 in (2.5–5 cm) is dry</td><td>Average</td><td><span class="pill">Easy</span></td><td>Trailing / spreading</td><td>1–2 ft spread</td><td>Stem cuttings</td></tr>
+          <tr data-light="medium bright" data-care="moderate" data-habit="trailing"><td><span class="plant">English Ivy</span><span class="botanical">Hedera helix</span></td><td>Medium to bright indirect</td><td>Top ~1 in (2.5 cm) is dry</td><td>Moderate</td><td><span class="pill warn">Moderate</span></td><td>Trailing / climbing</td><td>Vines 3–8+ ft</td><td>Stem cuttings</td></tr>
+          <tr data-light="low medium bright" data-care="very easy" data-habit="upright succulent"><td><span class="plant">Snake Plant</span><span class="botanical">Dracaena trifasciata</span></td><td>Low to bright indirect</td><td>Mix is nearly or fully dry</td><td>Low to average</td><td><span class="pill">Very easy</span></td><td>Upright, architectural</td><td>1–4 ft</td><td>Division or leaf cuttings</td></tr>
+          <tr data-light="low medium bright" data-care="very easy" data-habit="upright clumping"><td><span class="plant">ZZ Plant</span><span class="botanical">Zamioculcas zamiifolia</span></td><td>Low to bright indirect</td><td>Mix is mostly to fully dry</td><td>Low to average</td><td><span class="pill">Very easy</span></td><td>Upright, clumping</td><td>2–4 ft</td><td>Division or leaf/stem cuttings</td></tr>
+          <tr data-light="low medium bright" data-care="easy" data-habit="trailing"><td><span class="plant">Golden Pothos</span><span class="botanical">Epipremnum aureum</span></td><td>Medium to bright indirect; tolerates low light</td><td>Top 1–2 in (2.5–5 cm) is dry</td><td>Average</td><td><span class="pill">Easy</span></td><td>Trailing / climbing</td><td>Vines 6–10+ ft</td><td>Node cuttings</td></tr>
+          <tr data-light="low medium bright" data-care="moderate" data-habit="clumping upright"><td><span class="plant">Peace Lily</span><span class="botanical">Spathiphyllum spp.</span></td><td>Medium to bright indirect; tolerates lower light</td><td>Top ~1 in (2.5 cm) is dry</td><td>Moderate to high</td><td><span class="pill warn">Moderate</span></td><td>Clumping / upright</td><td>1–4 ft</td><td>Division</td></tr>
+          <tr data-light="bright medium" data-care="moderate" data-habit="palm upright"><td><span class="plant">Areca Palm</span><span class="botanical">Dypsis lutescens</span></td><td>Bright indirect</td><td>Top 1–2 in (2.5–5 cm) is dry; do not leave saturated</td><td>Moderate to high</td><td><span class="pill warn">Moderate</span></td><td>Palm / upright</td><td>4–8 ft indoors</td><td>Division of clumps; seed</td></tr>
+          <tr data-light="medium bright" data-care="moderate" data-habit="trailing upright"><td><span class="plant">Monstera</span><span class="botanical">Monstera deliciosa</span></td><td>Medium to bright indirect</td><td>Top ~2 in (5 cm) is dry</td><td>Moderate to high</td><td><span class="pill warn">Moderate</span></td><td>Climbing / upright with support</td><td>4–8 ft indoors</td><td>Node cuttings</td></tr>
+          <tr data-light="low medium bright" data-care="easy" data-habit="trailing"><td><span class="plant">Heartleaf Philodendron</span><span class="botanical">Philodendron hederaceum</span></td><td>Medium to bright indirect; tolerates lower light</td><td>Top 1–2 in (2.5–5 cm) is dry</td><td>Average</td><td><span class="pill">Easy</span></td><td>Trailing / climbing</td><td>Vines 6–10+ ft</td><td>Node cuttings</td></tr>
+          <tr data-light="bright medium" data-care="moderate" data-habit="upright"><td><span class="plant">Rubber Plant</span><span class="botanical">Ficus elastica</span></td><td>Bright indirect</td><td>Top 1–2 in (2.5–5 cm) is dry</td><td>Average</td><td><span class="pill warn">Moderate</span></td><td>Upright tree form</td><td>4–8 ft indoors</td><td>Stem cuttings or air layering</td></tr>
+          <tr data-light="low medium" data-care="easy" data-habit="clumping upright"><td><span class="plant">Chinese Evergreen</span><span class="botanical">Aglaonema spp.</span></td><td>Low to medium indirect; brighter for variegation</td><td>Top 1–2 in (2.5–5 cm) is dry</td><td>Average</td><td><span class="pill">Easy</span></td><td>Clumping / upright</td><td>1–3 ft</td><td>Division or stem cuttings</td></tr>
+          <tr data-light="low medium" data-care="very easy" data-habit="clumping upright"><td><span class="plant">Cast Iron Plant</span><span class="botanical">Aspidistra elatior</span></td><td>Low to medium indirect</td><td>Top ~2 in (5 cm) is dry</td><td>Low to average</td><td><span class="pill">Very easy</span></td><td>Upright / clumping</td><td>2–3 ft</td><td>Division</td></tr>
+          <tr data-light="low medium bright" data-care="easy" data-habit="upright"><td><span class="plant">Corn Plant</span><span class="botanical">Dracaena fragrans</span></td><td>Medium indirect; tolerates lower light</td><td>Upper 2–3 in (5–7.5 cm) is dry</td><td>Average</td><td><span class="pill">Easy</span></td><td>Upright cane</td><td>4–6 ft indoors</td><td>Cane or tip cuttings</td></tr>
+          <tr data-light="low medium" data-care="moderate" data-habit="palm upright"><td><span class="plant">Parlor Palm</span><span class="botanical">Chamaedorea elegans</span></td><td>Low to medium indirect</td><td>Top 1–2 in (2.5–5 cm) is dry</td><td>Moderate</td><td><span class="pill warn">Moderate</span></td><td>Palm / upright</td><td>2–6 ft indoors</td><td>Seed; clump division when possible</td></tr>
+          <tr data-light="medium bright" data-care="higher care" data-habit="palm clumping"><td><span class="plant">Boston Fern</span><span class="botanical">Nephrolepis exaltata</span></td><td>Medium to bright indirect</td><td>Surface begins to dry; keep evenly moist, not soggy</td><td>High</td><td><span class="pill warn">Higher care</span></td><td>Arching fern</td><td>2–3 ft</td><td>Division</td></tr>
+          <tr data-light="medium bright" data-care="higher care" data-habit="clumping"><td><span class="plant">Calathea / Goeppertia</span><span class="botanical">Goeppertia spp.</span></td><td>Medium indirect</td><td>Top ~1 in (2.5 cm) is dry</td><td>High</td><td><span class="pill warn">Higher care</span></td><td>Clumping foliage plant</td><td>1–3 ft</td><td>Division</td></tr>
+          <tr data-light="medium bright" data-care="moderate" data-habit="clumping trailing"><td><span class="plant">Prayer Plant</span><span class="botanical">Maranta leuconeura</span></td><td>Medium to bright indirect</td><td>Top ~1 in (2.5 cm) is dry</td><td>High</td><td><span class="pill warn">Moderate</span></td><td>Low, spreading / trailing</td><td>~1 ft tall; 2 ft spread</td><td>Stem cuttings or division</td></tr>
+          <tr data-light="medium bright" data-care="easy" data-habit="upright succulent"><td><span class="plant">Baby Rubber Plant</span><span class="botanical">Peperomia obtusifolia</span></td><td>Medium to bright indirect</td><td>Top ~2 in (5 cm) is dry</td><td>Average</td><td><span class="pill">Easy</span></td><td>Compact / upright</td><td>8–14 in</td><td>Stem or leaf cuttings</td></tr>
+          <tr data-light="bright" data-care="easy" data-habit="succulent upright"><td><span class="plant">Jade Plant</span><span class="botanical">Crassula ovata</span></td><td>Bright light; some direct sun</td><td>Mix dries thoroughly</td><td>Low to average</td><td><span class="pill">Easy</span></td><td>Succulent shrub</td><td>2–4 ft indoors</td><td>Stem or leaf cuttings</td></tr>
+          <tr data-light="bright" data-care="easy" data-habit="succulent upright"><td><span class="plant">Aloe Vera</span><span class="botanical">Aloe vera</span></td><td>Bright light; several hours of gentle direct sun</td><td>Mix dries thoroughly</td><td>Low to average</td><td><span class="pill">Easy</span></td><td>Succulent rosette</td><td>1–2 ft</td><td>Offsets / pups</td></tr>
+          <tr data-light="bright medium" data-care="easy" data-habit="trailing"><td><span class="plant">Wax Plant / Hoya</span><span class="botanical">Hoya carnosa</span></td><td>Bright indirect</td><td>Upper half of mix is dry</td><td>Average to moderate</td><td><span class="pill">Easy</span></td><td>Trailing / climbing</td><td>Vines 6+ ft</td><td>Stem cuttings</td></tr>
+          <tr data-light="bright" data-care="very easy" data-habit="upright succulent"><td><span class="plant">Ponytail Palm</span><span class="botanical">Beaucarnea recurvata</span></td><td>Bright light; some direct sun</td><td>Mix dries thoroughly</td><td>Low to average</td><td><span class="pill">Very easy</span></td><td>Upright, bulbous trunk</td><td>3–6 ft indoors</td><td>Offsets or seed</td></tr>
+          <tr data-light="bright" data-care="higher care" data-habit="upright"><td><span class="plant">Fiddle Leaf Fig</span><span class="botanical">Ficus lyrata</span></td><td>Bright indirect; stable placement</td><td>Top 2–3 in (5–7.5 cm) is dry</td><td>Moderate</td><td><span class="pill warn">Higher care</span></td><td>Upright tree form</td><td>6–10 ft indoors</td><td>Stem cuttings or air layering</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-title">Quick troubleshooting lookup</h2>
+    <div class="trouble-grid">
+      <div class="trouble"><h3>Yellowing + soft growth</h3><p><strong>Check first:</strong> wet soil, blocked drainage, standing water.</p><p><strong>Action:</strong> pause watering, confirm drainage, inspect roots if decline continues.</p></div>
+      <div class="trouble"><h3>Drooping + very dry soil</h3><p><strong>Check first:</strong> root ball dryness and whether water runs around compacted soil.</p><p><strong>Action:</strong> water thoroughly, let excess drain, then reassess after the plant rehydrates.</p></div>
+      <div class="trouble"><h3>Leggy or leaning growth</h3><p><strong>Check first:</strong> insufficient light or one-sided window exposure.</p><p><strong>Action:</strong> move gradually to brighter suitable light and rotate periodically.</p></div>
+      <div class="trouble"><h3>Crispy edges or tips</h3><p><strong>Check first:</strong> low humidity, repeated drought, salt/mineral buildup, hot airflow.</p><p><strong>Action:</strong> stabilize moisture, keep away from vents, and review water quality for sensitive plants.</p></div>
+      <div class="trouble"><h3>Bleached or scorched patches</h3><p><strong>Check first:</strong> sudden exposure to strong direct sun.</p><p><strong>Action:</strong> shift to filtered light and acclimate gradually if brighter light is needed.</p></div>
+      <div class="trouble"><h3>Sticky leaves or distorted new growth</h3><p><strong>Check first:</strong> aphids, scale, mealybugs, or other sap-feeding pests.</p><p><strong>Action:</strong> isolate the plant, inspect leaf undersides and stems, then use an appropriate plant-safe treatment.</p></div>
+    </div>
+
+    <div class="notice"><strong>Reference note:</strong> watering triggers and indoor size ranges are practical approximations, not guarantees. Cultivar, container size, season, temperature, soil mix, and local humidity all matter.</div>
+  </main>
+
+  <footer>
+    <div class="wrap source">Data framework compiled from and expanded on this guide: <a href="https://greeneryinside.com/guide-to-house-plants/">Plants for Homes and Gardens Guide</a>.</div>
+  </footer>
+
+  <script>
+    const table = document.getElementById('plantTable');
+    const tbody = table.querySelector('tbody');
+    const rows = [...tbody.querySelectorAll('tr')];
+    const search = document.getElementById('search');
+    const lightFilter = document.getElementById('lightFilter');
+    const careFilter = document.getElementById('careFilter');
+    const habitFilter = document.getElementById('habitFilter');
+    const resultCount = document.getElementById('resultCount');
+
+    function applyFilters() {
+      const q = search.value.trim().toLowerCase();
+      const light = lightFilter.value;
+      const care = careFilter.value;
+      const habit = habitFilter.value;
+      let visible = 0;
+
+      rows.forEach(row => {
+        const haystack = row.innerText.toLowerCase();
+        const matches = (!q || haystack.includes(q)) &&
+          (!light || row.dataset.light.includes(light)) &&
+          (!care || row.dataset.care === care) &&
+          (!habit || row.dataset.habit.includes(habit));
+        row.hidden = !matches;
+        if (matches) visible++;
+      });
+      resultCount.textContent = `${visible} of ${rows.length} plants shown`;
+    }
+
+    [search, lightFilter, careFilter, habitFilter].forEach(el => el.addEventListener('input', applyFilters));
+    document.getElementById('reset').addEventListener('click', () => {
+      search.value = '';
+      lightFilter.value = '';
+      careFilter.value = '';
+      habitFilter.value = '';
+      applyFilters();
+    });
+
+    let sortState = { column: -1, asc: true };
+    table.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = Number(th.dataset.sort);
+        sortState.asc = sortState.column === col ? !sortState.asc : true;
+        sortState.column = col;
+        const sorted = [...tbody.querySelectorAll('tr')].sort((a, b) => {
+          const av = a.children[col].innerText.trim().toLowerCase();
+          const bv = b.children[col].innerText.trim().toLowerCase();
+          return av.localeCompare(bv, undefined, { numeric: true }) * (sortState.asc ? 1 : -1);
+        });
+        sorted.forEach(row => tbody.appendChild(row));
+      });
+    });
+
+    applyFilters();
+  </script>
+</body>
+</html>
